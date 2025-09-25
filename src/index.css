@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 220 15% 10%;
+
+    --luxury-black: 220 15% 8%;
+    --luxury-white: 0 0% 100%;
+    --luxury-cream: 45 25% 95%;
+    --luxury-gold: 38 70% 65%;
+    --luxury-rose: 345 85% 70%;
+    --luxury-gray: 220 10% 85%;
+    --luxury-dark-gray: 220 15% 25%;
+
+    /* Surface colors */
+    --surface-primary: 0 0% 100%;
+    --surface-secondary: 45 25% 97%;
+    --surface-elevated: 0 0% 100%;
+
+    /* Text colors */
+    --text-primary: 220 15% 10%;
+    --text-secondary: 220 10% 40%;
+    --text-muted: 220 8% 60%;
+    --text-inverse: 0 0% 100%;
+
+    /* Brand colors */
+    --brand-primary: 220 15% 8%;
+    --brand-accent: 38 70% 65%;
+    --brand-rose: 345 85% 70%;
+
+    /* Status colors */
+    --success: 142 76% 36%;
+    --error: 0 84% 60%;
+    --warning: 38 92% 50%;
+
+    /* Interactive colors */
+    --button-primary-bg: 220 15% 8%;
+    --button-primary-text: 0 0% 100%;
+    --button-secondary-bg: 0 0% 100%;
+    --button-secondary-text: 220 15% 8%;
+    --button-accent-bg: 38 70% 65%;
+    --button-accent-text: 220 15% 8%;
+
+    /* Border and dividers */
+    --border-light: 220 15% 90%;
+    --border-medium: 220 15% 80%;
+    --border-strong: 220 15% 70%;
+
+    /* Luxury gradients */
+    --gradient-luxury: linear-gradient(135deg, hsl(220, 15%, 8%), hsl(220, 10%, 15%));
+    --gradient-gold: linear-gradient(135deg, hsl(38, 70%, 65%), hsl(45, 80%, 75%));
+    --gradient-rose: linear-gradient(135deg, hsl(345, 85%, 70%), hsl(340, 90%, 80%));
+
+    /* Luxury shadows */
+    --shadow-luxury-soft: 0 2px 20px rgba(0, 0, 0, 0.08);
+    --shadow-luxury-medium: 0 8px 30px rgba(0, 0, 0, 0.12);
+    --shadow-luxury-strong: 0 16px 50px rgba(0, 0, 0, 0.15);
+    --shadow-gold: 0 8px 25px rgba(218, 165, 32, 0.25);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark luxury theme */
+    --background: 220 15% 8%;
+    --foreground: 0 0% 95%;
+
+    --luxury-black: 0 0% 95%;
+    --luxury-white: 220 15% 8%;
+    --luxury-cream: 220 10% 12%;
+    --luxury-gold: 38 70% 65%;
+    --luxury-rose: 345 85% 70%;
+    --luxury-gray: 220 10% 20%;
+    --luxury-dark-gray: 220 15% 75%;
+
+    --surface-primary: 220 15% 10%;
+    --surface-secondary: 220 10% 12%;
+    --surface-elevated: 220 15% 15%;
+
+    --text-primary: 0 0% 95%;
+    --text-secondary: 220 10% 70%;
+    --text-muted: 220 8% 50%;
+    --text-inverse: 220 15% 8%;
+
+    --border-light: 220 15% 20%;
+    --border-medium: 220 15% 25%;
+    --border-strong: 220 15% 35%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border-light));
+  }
+
+  body {
+    background: hsl(var(--background));
+    color: hsl(var(--text-primary));
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+  }
+
+  /* Custom utility classes */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--surface-secondary));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border-medium));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--border-strong));
+  }
+}
