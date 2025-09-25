@@ -30,7 +30,7 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border-light bg-surface-primary/95 backdrop-blur-lg shadow-luxury-soft">
-      <div className="max-w-7xl mx-auto flex h-20 items-center justify-between px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto flex h-20 items-center justify-between px-4 md:px-6 lg:px-8">
         <Link to="/" className="flex items-center space-x-3 group">
           <div className="h-10 w-10 rounded-xl bg-gradient-gold flex items-center justify-center shadow-luxury-gold">
             <span className="text-luxury-black font-bold text-xl">Sh</span>
