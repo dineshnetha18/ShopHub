@@ -223,7 +223,7 @@ const Cart = () => {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <div className="flex space-x-3">
+                  <div className="flex flex-col space-y-4 md:space-y-0 md:flex-row space-x-3">
                     <input
                       placeholder="Enter promo code"
                       value={promoCodeInput}

@@ -112,8 +112,7 @@ const ProductListing = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
-            {/* Mobile Filter Toggle */}
+          <div className="flex items-center gap-4 justify-between">
             <button
               className="lg:hidden flex items-center space-x-2 px-6 py-3 bg-surface-primary border-2 border-border-light rounded-2xl hover:border-brand-accent transition-colors duration-300"
               onClick={() => setShowFilters(!showFilters)}
@@ -122,10 +121,9 @@ const ProductListing = () => {
               <span className="font-medium">Filters</span>
             </button>
 
-            {/* Sort Dropdown */}
             <div className="relative">
               <button
-                className="flex items-center space-x-2 px-6 py-3 bg-surface-primary border-2 border-border-light rounded-2xl hover:border-brand-accent transition-colors duration-300 min-w-[200px] justify-between"
+                className="flex items-center space-x-2 px-3 sm:px-4 py-3 bg-surface-primary border-2 border-border-light rounded-2xl hover:border-brand-accent transition-colors duration-300 justify-between"
                 onClick={() => setShowSortMenu(!showSortMenu)}
               >
                 <span className="font-medium">{getSortLabel(sortBy)}</span>
