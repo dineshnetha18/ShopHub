@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSearchParams } from 'react-router-dom';
 import { fetchProducts, searchProducts, fetchProductsByCategory } from '../store/slices/productsSlice';
@@ -33,9 +33,9 @@ const ProductListing = () => {
     }
   }, [searchParams, dispatch]);
 
-  useEffect(() =>{
+  useEffect(() => {
     window.scrollTo(0, 0);
-  },[searchParams, dispatch])
+  }, [searchParams]);
 
   const handleCategoryFilter = (selectedCategory) => {
     if (selectedCategory === 'all') {
@@ -59,31 +59,24 @@ const ProductListing = () => {
     }
   };
 
+  const sortedProducts = useMemo(() => {
+    if (!products) return [];
+    const prodsCopy = [...products];
+    switch (sortBy) {
+      case 'price-low':
+        return prodsCopy.sort((a, b) => a.price - b.price);
+      case 'price-high':
+        return prodsCopy.sort((a, b) => b.price - a.price);
+      case 'newest':
+        return prodsCopy.sort((a, b) => b.id - a.id);
+      default:
+        return prodsCopy;
+    }
+  }, [products, sortBy]);
+
   const handleSort = (sortOption) => {
     dispatch(setSortBy(sortOption));
     setShowSortMenu(false);
-
-    // Sorting is done here but sortedProducts is not used
-    // Consider managing sorting in Redux or state if needed
-    [...products].sort((a, b) => {
-      switch (sortOption) {
-        case 'price-low':
-          return a.price - b.price;
-        case 'price-high':
-          return b.price - a.price;
-        case 'newest':
-          return b.id - a.id;
-        default:
-          return 0;
-      }
-    });
-  };
-
-  const formatCategoryName = (slug) => {
-    return slug
-      .split('-')
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(' ');
   };
 
   const clearAllFilters = () => {
@@ -102,6 +95,8 @@ const ProductListing = () => {
       default: return 'Most Relevant';
     }
   };
+
+  const formatCategoryName = (slug) => slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 
   return (
     <div className="min-h-screen bg-background">
@@ -176,8 +171,8 @@ const ProductListing = () => {
                     className="w-full h-12 pl-12 pr-4 bg-surface-secondary border border-border-light rounded-2xl text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-brand-accent transition-all duration-300"
                   />
                 </div>
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   className="w-full bg-brand-accent hover:bg-brand-accent/90 text-luxury-black font-semibold py-3 rounded-2xl transition-colors duration-300"
                 >
                   Search
@@ -191,8 +186,8 @@ const ProductListing = () => {
               <div className="space-y-3">
                 <button
                   className={`w-full text-left px-4 py-3 rounded-xl font-medium transition-colors duration-300 ${
-                    !category 
-                      ? 'bg-brand-accent text-luxury-black' 
+                    !category
+                      ? 'bg-brand-accent text-luxury-black'
                       : 'hover:bg-surface-secondary text-text-primary'
                   }`}
                   onClick={() => handleCategoryFilter('all')}
@@ -203,8 +198,8 @@ const ProductListing = () => {
                   <button
                     key={cat.slug}
                     className={`w-full text-left px-4 py-3 rounded-xl font-medium transition-colors duration-300 ${
-                      category === cat.slug 
-                        ? 'bg-brand-accent text-luxury-black' 
+                      category === cat.slug
+                        ? 'bg-brand-accent text-luxury-black'
                         : 'hover:bg-surface-secondary text-text-primary'
                     }`}
                     onClick={() => handleCategoryFilter(cat.slug)}
@@ -224,7 +219,7 @@ const ProductListing = () => {
                     {category && (
                       <div className="flex items-center gap-2 bg-surface-secondary px-4 py-2 rounded-xl">
                         <span className="text-text-primary font-medium">{formatCategoryName(category)}</span>
-                        <button 
+                        <button
                           onClick={() => handleCategoryFilter('all')}
                           className="text-text-muted hover:text-text-primary transition-colors duration-300"
                         >
@@ -235,7 +230,7 @@ const ProductListing = () => {
                     {search && (
                       <div className="flex items-center gap-2 bg-surface-secondary px-4 py-2 rounded-xl">
                         <span className="text-text-primary font-medium">Search: {search}</span>
-                        <button 
+                        <button
                           onClick={clearAllFilters}
                           className="text-text-muted hover:text-text-primary transition-colors duration-300"
                         >
@@ -244,7 +239,7 @@ const ProductListing = () => {
                       </div>
                     )}
                   </div>
-                  <button 
+                  <button
                     onClick={clearAllFilters}
                     className="w-full border-2 border-border-light hover:border-brand-accent text-text-primary font-semibold py-3 rounded-2xl transition-colors duration-300"
                   >
@@ -261,14 +256,14 @@ const ProductListing = () => {
               <div className="flex items-center justify-center py-32">
                 <LoadingSpinner size="lg" />
               </div>
-            ) : products.length > 0 ? (
+            ) : sortedProducts.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-8">
-                {products.map((product, index) => (
+                {sortedProducts.map((product, index) => (
                   <div
                     key={product.id}
-                    style={{ 
+                    style={{
                       animationDelay: `${index * 100}ms`,
-                      animation: 'fade-in 0.8s ease-out forwards' 
+                      animation: 'fade-in 0.8s ease-out forwards',
                     }}
                   >
                     <ProductCard product={product} />
@@ -279,14 +274,12 @@ const ProductListing = () => {
               <div className="text-center py-32 space-y-8">
                 <div className="text-8xl">🔍</div>
                 <div className="space-y-4">
-                  <h3 className="text-3xl font-bold text-text-primary">
-                    No products found
-                  </h3>
+                  <h3 className="text-3xl font-bold text-text-primary">No products found</h3>
                   <p className="text-xl text-text-secondary max-w-md mx-auto leading-relaxed">
                     We couldn't find any products matching your criteria. Try adjusting your search or filters.
                   </p>
                 </div>
-                <button 
+                <button
                   onClick={clearAllFilters}
                   className="px-8 py-4 bg-brand-accent hover:bg-brand-accent/90 text-luxury-black font-bold text-lg rounded-2xl transition-all duration-300 hover:scale-105"
                 >

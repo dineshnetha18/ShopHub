@@ -16,7 +16,7 @@ const Home = () => {
 
 useEffect(() =>{
   window.scrollTo(0, 0);
-},[dispatch, loading])
+},[dispatch])
   
 
   const formatCategoryName = (slug) => {

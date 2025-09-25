@@ -90,15 +90,25 @@ const Header = () => {
             </button>
           </Link>
         </div>
-        <button className="lg:hidden p-3 rounded-xl hover:bg-surface-secondary transition-colors duration-300"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? (
-            <XMarkIcon className="h-6 w-6 text-text-primary" />
-          ) : (
-            <Bars3Icon className="h-6 w-6 text-text-primary" />
-          )}
-        </button>
+        <div className="flex items-center space-x-2 lg:hidden">
+          <Link to="/cart" onClick={() => setIsMobileMenuOpen(false)}>
+    <button className="flex items-center space-x-1 px-1.5 py-1.5 rounded-xl bg-surface-secondary hover:bg-luxury-gray transition-colors duration-300">
+      <ShoppingCartIcon className="h-5 w-5 text-text-secondary" />
+      <sup className="text-text-primary text-[0.7rem]">{totalItems}</sup>
+    </button>
+  </Link>
+  <button
+    className="p-3 rounded-xl hover:bg-surface-secondary transition-colors duration-300"
+    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+  >
+    {isMobileMenuOpen ? (
+      <XMarkIcon className="h-6 w-6 text-text-primary" />
+    ) : (
+      <Bars3Icon className="h-6 w-6 text-text-primary" />
+    )}
+  </button>
+</div>
+
       </div>
 
       {isMobileMenuOpen && (

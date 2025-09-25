@@ -232,7 +232,7 @@ const ProductDetail = () => {
             </div>
 
             {/* Quantity Selector */}
-            <div className="flex items-center space-x-6">
+            <div className="flex items-center space-x-1 md:space-x-6">
               <span className="text-lg font-semibold text-text-primary">Quantity:</span>
               <div className="flex items-center bg-surface-primary border-2 border-border-light rounded-2xl overflow-hidden">
                 <button

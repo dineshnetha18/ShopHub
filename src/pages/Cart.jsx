@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { 
@@ -20,9 +20,12 @@ import {
 
 const Cart = () => {
   const [promoCodeInput, setPromoCodeInput] = useState('');
-
   const dispatch = useDispatch();
   const { items, total, totalItems, promoCode, promoDiscount } = useSelector(state => state.cart);
+
+  useEffect(()=>{
+    window.scrollTo(0,0);
+  },[dispatch]);
 
   const shipping = 9.99;
   const tax = total * 0.08; // 8% tax
@@ -54,10 +57,12 @@ const Cart = () => {
       dispatch(applyPromoCode(promoCodeInput.trim()));
 
       const validCodes = ['save10', 'welcome20', 'first15'];
-      if (validCodes.includes(promoCodeInput.toLowerCase())) {
+      const inputCode = promoCodeInput.toLowerCase();
+      if (validCodes.includes(inputCode)) {
+        const discountPercent = inputCode === 'save10' ? 10 : inputCode === 'welcome20' ? 20 : 15;
         toast({
           title: "Promo Code Applied!",
-          description: `You saved ${promoCodeInput.toLowerCase() === 'save10' ? '10' : promoCodeInput.toLowerCase() === 'welcome20' ? '20' : '15'}% on your order.`,
+          description: `You saved ${discountPercent}% on your order.`,
         });
         setPromoCodeInput('');
       } else {
@@ -80,19 +85,15 @@ const Cart = () => {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="max-w-lg mx-auto text-center px-6 space-y-8">
+      <div className="min-h-screen bg-background flex items-center justify-center px-6">
+        <div className="max-w-lg mx-auto text-center space-y-8">
           <ShoppingCartIcon className="h-32 w-32 text-text-muted mx-auto" />
-          <div className="space-y-4">
-            <h1 className="text-4xl font-bold text-text-primary">
-              Your cart is empty
-            </h1>
-            <p className="text-xl text-text-secondary leading-relaxed">
-              Discover our curated collection of luxury products and start building your perfect selection.
-            </p>
-          </div>
+          <h1 className="text-4xl font-bold text-text-primary">Your cart is empty</h1>
+          <p className="text-xl text-text-secondary leading-relaxed">
+            Discover our curated collection of luxury products and start building your perfect selection.
+          </p>
           <Link to="/products">
-            <button className="px-10 py-4 bg-brand-accent hover:bg-brand-accent/90 text-luxury-black font-bold text-lg rounded-2xl shadow-luxury-gold transition-all duration-300 hover:scale-105">
+            <button className="px-10 py-4 bg-brand-accent hover:bg-brand-accent/90 text-luxury-black font-bold text-lg rounded-2xl shadow-luxury-gold transition-transform duration-300 hover:scale-105">
               Start Shopping
             </button>
           </Link>
@@ -105,9 +106,7 @@ const Cart = () => {
     <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
         <div className="mb-16 space-y-4">
-          <h1 className="text-4xl md:text-6xl font-bold text-text-primary">
-            Shopping Cart
-          </h1>
+          <h1 className="text-4xl md:text-6xl font-bold text-text-primary">Shopping Cart</h1>
           <p className="text-xl text-text-secondary">
             {totalItems} {totalItems === 1 ? 'item' : 'items'} in your cart
           </p>
@@ -117,69 +116,63 @@ const Cart = () => {
           {/* Cart Items */}
           <div className="xl:col-span-2 space-y-6">
             {items.map((item) => (
-              <div key={item.id} className="bg-surface-primary rounded-3xl p-8 shadow-luxury-soft">
-                <div className="flex items-center space-x-6">
-                  {/* Product Image */}
+              <div
+                key={item.id}
+                className="bg-surface-primary rounded-3xl p-6 shadow-luxury-soft flex flex-col sm:flex-row sm:items-center space-y-4 sm:space-y-0 sm:space-x-6"
+              >
+                <Link to={`/product/${item.id}`} className="flex-shrink-0">
+                  <img
+                    src={item.thumbnail}
+                    alt={item.title}
+                    className="w-full max-w-[120px] h-auto object-cover rounded-2xl shadow-luxury-soft hover:opacity-80 transition-opacity duration-300"
+                  />
+                </Link>
+
+                <div className="flex-1 min-w-0 space-y-4">
                   <Link to={`/product/${item.id}`}>
-                    <img
-                      src={item.thumbnail}
-                      alt={item.title}
-                      className="w-32 h-32 object-cover rounded-2xl hover:opacity-80 transition-opacity duration-300 shadow-luxury-soft"
-                    />
+                    <h3 className="font-bold text-xl text-text-primary hover:text-brand-accent transition-colors duration-300 line-clamp-2">
+                      {item.title}
+                    </h3>
                   </Link>
 
-                  {/* Product Details */}
-                  <div className="flex-1 min-w-0 space-y-4">
-                    <Link to={`/product/${item.id}`}>
-                      <h3 className="font-bold text-xl text-text-primary hover:text-brand-accent transition-colors duration-300 line-clamp-2">
-                        {item.title}
-                      </h3>
-                    </Link>
-
-                    <div className="flex items-center space-x-4">
-                      <span className="font-bold text-2xl text-success">
-                        ${(item.price * (1 - item.discountPercentage / 100)).toFixed(2)}
-                      </span>
-                      {item.discountPercentage > 0 && (
-                        <span className="text-lg text-text-muted line-through">
-                          ${item.price.toFixed(2)}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Quantity Controls */}
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center bg-surface-secondary border border-border-light rounded-2xl overflow-hidden">
-                        <button
-                          className="p-3 hover:bg-luxury-gray transition-colors duration-300"
-                          onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
-                        >
-                          <MinusIcon className="h-4 w-4" />
-                        </button>
-                        <span className="px-6 py-3 min-w-[3rem] text-center font-bold">
-                          {item.quantity}
-                        </span>
-                        <button
-                          className="p-3 hover:bg-luxury-gray transition-colors duration-300"
-                          onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
-                        >
-                          <PlusIcon className="h-4 w-4" />
-                        </button>
-                      </div>
-
-                      <div className="flex items-center space-x-6">
-                        <span className="font-bold text-2xl text-text-primary">
-                          ${item.total.toFixed(2)}
-                        </span>
-                        <button
-                          className="p-3 rounded-xl hover:bg-surface-secondary text-error hover:text-error transition-colors duration-300"
-                          onClick={() => handleRemoveItem(item.id, item.title)}
-                        >
-                          <TrashIcon className="h-5 w-5" />
-                        </button>
-                      </div>
-                    </div>
+                  <div className="flex items-center space-x-4">
+                    <span className="font-bold text-2xl text-success">
+                      ${(item.price * (1 - item.discountPercentage / 100)).toFixed(2)}
+                    </span>
+                    {item.discountPercentage > 0 && (
+                      <span className="text-lg text-text-muted line-through">${item.price.toFixed(2)}</span>
+                    )}
                   </div>
+
+                  {/* Quantity Controls */}
+                  <div className="flex items-center justify-between max-w-xs">
+                    <div className="flex items-center bg-surface-secondary border border-border-light rounded-2xl overflow-hidden">
+                      <button
+                        className="p-3 hover:bg-luxury-gray transition-colors duration-300"
+                        onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
+                      >
+                        <MinusIcon className="h-4 w-4" />
+                      </button>
+                      <span className="px-6 py-3 min-w-[3rem] text-center font-bold">
+                        {item.quantity}
+                      </span>
+                      <button
+                        className="p-3 hover:bg-luxury-gray transition-colors duration-300"
+                        onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
+                      >
+                        <PlusIcon className="h-4 w-4" />
+                      </button>
+                    </div>
+                    <button
+                      className="p-3 rounded-xl hover:bg-surface-secondary text-error hover:text-error transition-colors duration-300"
+                      onClick={() => handleRemoveItem(item.id, item.title)}
+                    >
+                      <TrashIcon className="h-5 w-5" />
+                    </button>
+                  </div>
+                </div>
+                <div className="mt-4 sm:mt-0 flex-shrink-0 font-bold text-2xl text-text-primary">
+                  ${item.total.toFixed(2)}
                 </div>
               </div>
             ))}
@@ -226,9 +219,7 @@ const Cart = () => {
                       <XMarkIcon className="h-4 w-4" />
                     </button>
                   </div>
-                  <span className="text-success font-bold text-lg">
-                    -{promoDiscount}% off
-                  </span>
+                  <span className="text-success font-bold text-lg">-{promoDiscount}% off</span>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -254,7 +245,7 @@ const Cart = () => {
               )}
             </div>
 
-            {/* Order Summary */}
+            {/* Order Summary Details */}
             <div className="bg-surface-primary rounded-3xl p-8 shadow-luxury-soft space-y-6">
               <h3 className="font-bold text-2xl text-text-primary">Order Summary</h3>
               <div className="space-y-4 text-lg">
@@ -273,9 +264,7 @@ const Cart = () => {
                   <span className="font-semibold">
                     {total > 50 ? (
                       <>
-                        <span className="line-through text-text-muted mr-2">
-                          ${shipping.toFixed(2)}
-                        </span>
+                        <span className="line-through text-text-muted mr-2">${shipping.toFixed(2)}</span>
                         <span className="text-success">FREE</span>
                       </>
                     ) : (
@@ -301,10 +290,10 @@ const Cart = () => {
               </div>
             </div>
 
-            {/* Checkout Button */}
+            {/* Complete Order Button */}
             <button
               onClick={handleCheckout}
-              className="w-full bg-brand-accent hover:bg-brand-accent/90 text-luxury-black font-bold py-6 text-xl rounded-2xl shadow-luxury-gold transition-all duration-300 hover:scale-105"
+              className="w-full bg-brand-accent hover:bg-brand-accent/90 text-luxury-black font-bold py-6 text-xl rounded-2xl shadow-luxury-gold transition-transform duration-300 hover:scale-105"
             >
               Complete Order
             </button>
