@@ -54,7 +54,7 @@ Utilized [DummyJSON](https://dummyjson.com) endpoints for products, product deta
 ## Getting Started
 1. Install dependencies: `npm install`
 2. Run development server: `npm run dev`
-3. Open `http://localhost:5173` to view the app
+3. Open `http://localhost:8080` to view the app
 
 ## Design Choices
 - Clean, modular component-driven architecture

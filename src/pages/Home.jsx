@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { fetchProducts, fetchCategories } from '../store/slices/productsSlice';
 import ProductCard from '../components/product/ProductCard';
 import LoadingSpinner from '../components/common/LoadingSpinner';
-import heroImage from '../assets/hero-banner.jpg';
 
 const Home = () => {
   const dispatch = useDispatch();
@@ -40,7 +39,7 @@ useEffect(() =>{
       
       <section className="relative h-[600px] md:h-[700px] overflow-hidden">
         <img
-          src={heroImage}
+          src='/hero-banner.jpg'
           alt="Luxury lifestyle collection"
           className="w-full h-full object-cover"
         />
