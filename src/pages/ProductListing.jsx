@@ -100,10 +100,10 @@ const ProductListing = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
-          <div className="space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+          <div className="space-y-3">
             <h1 className="text-4xl md:text-6xl font-bold text-text-primary">
               {category ? formatCategoryName(category) : search ? `"${search}"` : 'All Products'}
             </h1>
